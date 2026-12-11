@@ -1,32 +1,35 @@
-# React + TypeScript + Vite
+# PrepMLOps — Plateforme de simulation du test technique d'admission
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Application web interactive (React, TypeScript, Tailwind CSS, KaTeX) basée sur les 500 QCM officiels répartis en 7 thèmes.
 
-Currently, two official plugins are available:
+## Lancer en local
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```bash
+npm install
+npm run dev
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+Tests de fiabilité et build de production :
+
+```bash
+npx vitest run
+npm run build
+```
+
+## Déployer et exécuter depuis GitHub (GitHub Pages)
+
+Un workflow GitHub Actions est déjà configuré dans `.github/workflows/deploy.yml`.
+
+1. Créez un nouveau dépôt sur [GitHub](https://github.com/new) (sans cocher *Initialize with README*).
+2. Liez votre dépôt local et poussez la branche `main` :
+
+```bash
+git remote add origin https://github.com/<VOTRE_COMPTE>/<VOTRE_DEPOT>.git
+git branch -M main
+git push -u origin main
+```
+
+3. Sur GitHub, ouvrez **Settings → Pages** et sélectionnez **Source : GitHub Actions**.
+4. À chaque `git push` sur `main`, le workflow exécute les tests, compile l'application et la publie automatiquement à l'adresse :
+
+`https://<VOTRE_COMPTE>.github.io/<VOTRE_DEPOT>/`
